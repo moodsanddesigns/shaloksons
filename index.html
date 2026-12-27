@@ -480,49 +480,96 @@
 
       .product-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(220px, 1fr));
+        grid-auto-flow: column;
+        grid-auto-columns: calc((100% - 44px) / 3);
+        grid-template-rows: 1fr;
         gap: 22px;
+        min-width: 0;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding: 4px 2px 10px;
+      }
+
+      .product-grid::-webkit-scrollbar {
+        display: none;
       }
 
       .product-card {
-        background: rgba(255, 255, 255, 0.9);
-        border: 1px solid rgba(128, 105, 54, 0.1);
-        border-radius: 24px;
+        min-width: 0;
         overflow: hidden;
-        box-shadow: 0 10px 24px rgba(31, 24, 15, 0.06);
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
-      }
-
-      .product-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 18px 30px rgba(31, 24, 15, 0.08);
+        border: 1px solid rgba(128, 105, 54, 0.12);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 12px 28px rgba(31, 24, 15, 0.07);
+        scroll-snap-align: start;
       }
 
       .product-card .photo {
-        height: 290px;
+        width: 100%;
+        aspect-ratio: 4 / 5;
         overflow: hidden;
+        background: #f5efe4;
       }
 
       .product-card .photo img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        display: block;
+        object-position: center;
       }
 
       .product-card .content {
-        padding: 18px 18px 20px;
+        min-height: 118px;
+        padding: 18px 20px 20px;
       }
 
       .product-card h3 {
         margin: 0 0 8px;
-        font-size: 1.2rem;
-        letter-spacing: -0.03em;
+        font-size: 1.15rem;
+        letter-spacing: -0.025em;
       }
 
       .product-card p {
         margin: 0;
         color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.55;
+      }
+
+      .carousel-arrow {
+        position: absolute;
+        top: 50%;
+        z-index: 5;
+        width: 48px;
+        height: 48px;
+        border: 1px solid rgba(112, 90, 38, 0.14);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.96);
+        color: #563f10;
+        box-shadow: 0 10px 24px rgba(31, 24, 15, 0.12);
+        cursor: pointer;
+        font-size: 1.55rem;
+        line-height: 1;
+        transform: translateY(-50%);
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .carousel-arrow:hover,
+      .carousel-arrow:focus-visible {
+        background: #efdc7c;
+        transform: translateY(-50%) scale(1.04);
+      }
+
+      .carousel-arrow.prev {
+        left: -24px;
+      }
+
+      .carousel-arrow.next {
+        right: -24px;
       }
 
       .stories {
@@ -843,6 +890,11 @@
         flex-wrap: wrap;
       }
 
+      .collection-carousel {
+        position: relative;
+        min-width: 0;
+      }
+
       @media (max-width: 960px) {
         .hero .container,
         .about-grid,
@@ -855,9 +907,6 @@
           justify-self: start;
         }
 
-        .product-grid {
-          grid-template-columns: repeat(2, minmax(220px, 1fr));
-        }
       }
 
       @media (max-width: 640px) {
@@ -883,7 +932,7 @@
         }
 
         .product-grid {
-          grid-template-columns: 1fr;
+          grid-auto-columns: 100%;
         }
 
         .hero {
@@ -1002,7 +1051,11 @@
           <div class="catalog-tabs" id="categoryBar" role="tablist" aria-label="Jewellery category tabs"></div>
 
           <div class="tab-panel active" id="gold-panel">
-            <div class="product-grid" id="productGrid"></div>
+            <div class="collection-carousel">
+              <button class="carousel-arrow prev" type="button" data-direction="prev" aria-label="Show previous jewellery pieces">‹</button>
+              <div class="product-grid" id="productGrid"></div>
+              <button class="carousel-arrow next" type="button" data-direction="next" aria-label="Show next jewellery pieces">›</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1149,71 +1202,62 @@
       const collectionData = [
         {
           id: 'gold',
-          name: 'Gold',
+          name: 'Necklaces',
           items: [
-            { title: 'Classic Bridal Set', image: 'img/gold-2.jpg', description: 'Traditional detailing with luminous craftsmanship for festive occasions.' },
-            { title: 'Temple Gold', image: 'img/gold-3.jpg', description: 'Elegant handcrafted patterns inspired by timeless Nepali artistry.' },
-            { title: 'Everyday Gold', image: 'img/diamond-1.jpg', description: 'Lightweight, tasteful designs for graceful daily wear.' },
-            { title: 'Royal Gold Bangle', image: 'img/gold-2.jpg', description: 'Statement silhouettes designed for special moments and heirloom styling.' },
-            { title: 'Golden Drop Earrings', image: 'img/gold-3.jpg', description: 'Soft, elegant movement with a refined finish for celebrations.' },
-            { title: 'Heritage Gold Charm', image: 'img/diamond-1.jpg', description: 'A classic charm with subtle detailing for daily elegance.' }
+            { title: 'Classic Bridal Set', image: 'img/gold-necklace-on-display-in-a-black.jpg', description: 'Traditional detailing with luminous craftsmanship for festive occasions.' },
+            { title: 'Temple Gold', image: 'img/elegant-diamond-necklace-stockcake.jpg', description: 'Elegant handcrafted patterns inspired by timeless Nepali artistry.' },
+            { title: 'Everyday Gold', image: 'img/productImage9c76c0bfb0b4dab44f6e9458c4b0.png', description: 'Lightweight, tasteful designs for graceful daily wear.' },
+            { title: 'Royal Gold Bangle', image: 'img/2b8774e9c44f664a217c8595aada50f0.jpg', description: 'Statement silhouettes designed for special moments and heirloom styling.' },
+            { title: 'Golden Drop Earrings', image: 'img/Screenshot 2026-12-28 001952.png', description: 'Soft, elegant movement with a refined finish for celebrations.' },
+            { title: 'Heritage Gold Charm', image: 'img/Screenshot 2026-12-28 002251.png', description: 'A classic charm with subtle detailing for daily elegance.' }
           ]
         },
         {
           id: 'diamond',
-          name: 'Diamond',
+          name: 'Rings',
           items: [
-            { title: 'Diamond Necklace', image: 'img/diamond-1.jpg', description: 'Brilliant sparkle set in premium, balanced designs.' },
-            { title: 'Bridal Diamond Set', image: 'img/diamond-2.jpg', description: 'Statement pieces crafted for unforgettable celebrations.' },
-            { title: 'Diamond Ring', image: 'img/diamond-3.jpg', description: 'Contemporary styling with sparkling stone work for subtle elegance.' },
-            { title: 'Halo Diamond Set', image: 'img/diamond-1.jpg', description: 'Radiant sparkle in a refined silhouette for special occasions.' },
-            { title: 'Diamond Studs', image: 'img/diamond-2.jpg', description: 'Minimal, classic pieces that add delicate brilliance.' },
-            { title: 'Diamond Drops', image: 'img/diamond-3.jpg', description: 'Graceful designs made to shimmer in every light.' }
+            { title: 'Diamond Necklace', image: 'img/Screenshot 2026-12-28 003131.png', description: 'Brilliant sparkle set in premium, balanced designs.' },
+            { title: 'Bridal Diamond Set', image: 'img/Screenshot 2026-12-28 003339.png', description: 'Statement pieces crafted for unforgettable celebrations.' },
+            { title: 'Diamond Ring', image: 'img/unique.jpg', description: 'Contemporary styling with sparkling stone work for subtle elegance.' }
           ]
         },
         {
           id: 'silver',
-          name: 'Silver',
+          name: 'Complete Sets',
           items: [
-            { title: 'Silver Everyday Set', image: 'img/silver-1.jpg', description: 'Polished styling with a subtle, classic finish.' },
-            { title: 'Festive Silver', image: 'img/diamond-2.jpg', description: 'Elegant silver designs that complement special occasions.' },
-            { title: 'Silver Gift Collection', image: 'img/silver-3.jpg', description: 'Thoughtful keepsakes designed for lasting charm.' },
-            { title: 'Delicate Silver Charm', image: 'img/silver-1.jpg', description: 'Minimal elegance for everyday versatility.' },
-            { title: 'Temple Silver', image: 'img/diamond-2.jpg', description: 'Traditional-inspired detailing with a modern finish.' },
-            { title: 'Silver Bracelet', image: 'img/silver-3.jpg', description: 'Clean lines and polished form for graceful daily wear.' }
+            { title: 'Silver Everyday Set', image: 'img/cset.jpg', description: 'Polished styling with a subtle, classic finish.' },
+            { title: 'Festive Silver', image: 'img/s-l1200.png', description: 'Elegant silver designs that complement special occasions.' },
+            { title: 'Silver Gift Collection', image: 'img/$_57.jpg', description: 'Thoughtful keepsakes designed for lasting charm.' }
           ]
         },
         {
           id: 'accessories',
-          name: 'Accessories',
+          name: 'Statement Pieces',
           items: [
             { title: 'Signature Brooch', image: 'img/gold-2.jpg', description: 'A refined accent for statement styling and heirloom gifting.' },
-            { title: 'Luxury Cuff', image: 'img/diamond-1.jpg', description: 'Elegant metalwork designed for standout details.' },
+            { title: 'Luxury Cuff', image: 'img/download-2026-02-12T151851.849.jpeg', description: 'Elegant metalwork designed for standout details.' },
             { title: 'Silk Carry Tray', image: 'img/silver-1.jpg', description: 'A boutique finishing touch for a polished presentation.' },
             { title: 'Gold Accent Piece', image: 'img/gold-3.jpg', description: 'Subtle shine that elevates classic outfits beautifully.' },
             { title: 'Signature Hair Piece', image: 'img/diamond-2.jpg', description: 'Modern styling detail designed for graceful occasions.' },
-            { title: 'Statement Ring', image: 'img/diamond-3.jpg', description: 'A sculptural accent for precious gifting and special styling.' }
+            { title: 'Statement Ring', image: 'img/Screenshot 2026-12-28 004321.png', description: 'A sculptural accent for precious gifting and special styling.' }
           ]
         },
         {
           id: 'bracelets',
           name: 'Bracelets',
           items: [
-            { title: 'Gold Charm Bracelet', image: 'img/gold-2.jpg', description: 'Layered detailing with graceful movement and elegant shine.' },
-            { title: 'Diamond Tennis Bracelet', image: 'img/diamond-1.jpg', description: 'Sparkling comfort designed for refined everyday sophistication.' },
-            { title: 'Silver Cuff', image: 'img/silver-3.jpg', description: 'Structured design with a soft, polished feel.' },
-            { title: 'Temple Bracelet', image: 'img/gold-3.jpg', description: 'Traditional artistry shaped into a modern emblem.' },
-            { title: 'Minimal Bangle', image: 'img/diamond-2.jpg', description: 'Simple elegance for daily styling and gift occasions.' },
-            { title: 'Pearl Accent Bracelet', image: 'img/silver-1.jpg', description: 'Elegant fusion of classic shine and boutique detail.' }
+            { title: 'Gold Charm Bracelet', image: 'img/Screenshot 2026-12-28 005755.png', description: 'Layered detailing with graceful movement and elegant shine.' },
+            { title: 'Diamond Tennis Bracelet', image: 'img/image_2_e08e6fcc_thumbnail_1024.jpg', description: 'Sparkling comfort designed for refined everyday sophistication.' },
+            { title: 'Silver Cuff', image: 'img/Screenshot 2026-12-28 010151.png', description: 'Structured design with a soft, polished feel.' }
           ]
         },
         {
           id: 'earrings',
           name: 'Earrings',
           items: [
-            { title: 'Jhumka Design', image: 'img/gold-3.jpg', description: 'Traditional silhouettes with a refined glittering finish.' },
-            { title: 'Diamond Hoops', image: 'img/diamond-1.jpg', description: 'Clean, polished sparkle for modern statement wear.' },
-            { title: 'Pearl Drop Set', image: 'img/diamond-3.jpg', description: 'A vintage-inspired sparkle with an elegant finish.' },
+            { title: 'Jhumka Design', image: 'img/magnific_luxury-jewelry-product-ph_iGcPVti3uK.png', description: 'Traditional silhouettes with a refined glittering finish.' },
+            { title: 'Diamond Hoops', image: 'img/ce72ea9badaa3c6070293ea759db3c06.jpg', description: 'Clean, polished sparkle for modern statement wear.' },
+            { title: 'Pearl Drop Set', image: 'img/Screenshot 2026-12-28 010827.png', description: 'A vintage-inspired sparkle with an elegant finish.' },
             { title: 'Gold Stud Pair', image: 'img/gold-2.jpg', description: 'Minimal gold styling for everyday elegance.' },
             { title: 'Temple Earring', image: 'img/diamond-2.jpg', description: 'Classic design language with luxurious finishing details.' },
             { title: 'Silver Chand Bali', image: 'img/silver-1.jpg', description: 'Curved elegance designed for graceful silhouettes.' }
@@ -1223,24 +1267,18 @@
           id: 'pendants',
           name: 'Pendants',
           items: [
-            { title: 'Classic Pendant', image: 'img/gold-2.jpg', description: 'Minimal pendant styling with graceful balance and shine.' },
-            { title: 'Diamond Pendant', image: 'img/diamond-3.jpg', description: 'A refined sparkle for meaningful gifting and daily elegance.' },
-            { title: 'Floral Gold Locket', image: 'img/gold-3.jpg', description: 'Designed for sentimental charm and boutique finishing.' },
-            { title: 'Temple Pendant', image: 'img/diamond-1.jpg', description: 'Traditional craftsmanship highlighted in modern form.' },
-            { title: 'Silver Pendant', image: 'img/silver-1.jpg', description: 'Lightweight and versatile for everyday wear and gifting.' },
-            { title: 'Statement Pendant', image: 'img/diamond-2.jpg', description: 'A premium focal piece designed for special occasions.' }
+            { title: 'Classic Pendant', image: 'img/elegant-gold-teardrop-pendant-for-women-everyday-jewellery-on-prop.png', description: 'Minimal pendant styling with graceful balance and shine.' },
+            { title: 'Diamond Pendant', image: 'img/magnific_luxury-jewelry-product-ph_MXGkZI3DCm.png', description: 'A refined sparkle for meaningful gifting and daily elegance.' },
+            { title: 'Floral Gold Locket', image: 'img/pend_img.jpg', description: 'Designed for sentimental charm and boutique finishing.' }
           ]
         },
         {
           id: 'bridal',
           name: 'Bridal',
           items: [
-            { title: 'Bridal Gold Set', image: 'img/gold-2.jpg', description: 'A regal bridal statement with rich detailing and heirloom allure.' },
-            { title: 'Royal Diamond Necklace', image: 'img/diamond-1.jpg', description: 'A luxurious bridal finish designed to shine on the big day.' },
-            { title: 'Temple Bridal Set', image: 'img/gold-3.jpg', description: 'Traditional craftsmanship meeting contemporary bridal styling.' },
-            { title: 'Bridal Earrings', image: 'img/diamond-2.jpg', description: 'Elegant pieces for a graceful and luminous bridal look.' },
-            { title: 'Bridal Cuff Set', image: 'img/silver-3.jpg', description: 'Statement polish for a complete bridal ensemble.' },
-            { title: 'Signature Bridal Combo', image: 'img/diamond-3.jpg', description: 'A balanced combination of sparkle and timeless design.' }
+            { title: 'Bridal Gold Set', image: 'img/810RxNlW2gL._AC_UY1000_.jpg', description: 'A regal bridal statement with rich detailing and heirloom allure.' },
+            { title: 'Royal Diamond Necklace', image: 'img/Screenshot 2026-12-28 012347.png', description: 'A luxurious bridal finish designed to shine on the big day.' },
+            { title: 'Temple Bridal Set', image: 'img/bridalimage.jpg', description: 'Traditional craftsmanship meeting contemporary bridal styling.' }
           ]
         }
       ];
@@ -1316,6 +1354,21 @@
 
       const categoryBar = document.getElementById('categoryBar');
       const productGrid = document.getElementById('productGrid');
+
+      document.querySelectorAll('.carousel-arrow').forEach((button) => {
+        button.addEventListener('click', () => {
+          const firstCard = productGrid.querySelector('.product-card');
+          if (!firstCard) return;
+
+          const styles = window.getComputedStyle(productGrid);
+          const gap = Number.parseFloat(styles.columnGap) || 0;
+          const direction = button.dataset.direction === 'prev' ? -1 : 1;
+          productGrid.scrollBy({
+            left: direction * (firstCard.getBoundingClientRect().width + gap),
+            behavior: 'smooth'
+          });
+        });
+      });
 
       function renderCategoryTabs() {
         categoryBar.innerHTML = collectionData.map((category) => `
