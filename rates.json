@@ -1,0 +1,23 @@
+{
+  "source": "FENEGOSIDA / Nepal bullion market",
+  "updatedAt": "2026-12-27T04:36:19.176+00:00",
+  "yesterdayAt": "2026-12-25T04:49:35.708+00:00",
+  "fineGold": {
+    "tenGram": 212965,
+    "tola": 248400
+  },
+  "silver": {
+    "tenGram": 2692,
+    "tola": 3140
+  },
+  "yesterday": {
+    "fineGold": {
+      "tenGram": 212965,
+      "tola": 248400
+    },
+    "silver": {
+      "tenGram": 2692,
+      "tola": 3140
+    }
+  }
+}

@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shakyamuni Lockman & Sons | Gold & Diamond Jewellery</title>
+    <meta
+      name="description"
+      content="Shakyamuni Lockman & Sons offers custom and ready-made gold jewellery, certified diamond jewellery and silver works in Nepal."
+    />
+    <style>
+      :root {
+        --gold: #d4af37;
+        --gold-deep: #b68a1d;
+        --gold-soft: #f7f0d9;
+        --diamond: #dfeaf7;
+        --ink: #1f1f1f;
+        --muted: #5c5c5c;
+        --soft: #f7f4ef;
+        --card: rgba(255, 255, 255, 0.8);
+        --shadow: 0 20px 45px rgba(26, 20, 10, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--ink);
+        background: #fffdfb;
+        line-height: 1.6;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        background: rgba(23, 18, 12, 0.9);
+        color: white;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .topbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 10px 0;
+      }
+
+      .topbar .meta {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .topbar .meta span {
+        opacity: 0.9;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        backdrop-filter: blur(16px);
+        background: rgba(255, 255, 255, 0.76);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+        gap: 18px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--ink);
+      }
+
+      .brand:hover {
+        opacity: 0.9;
+      }
+
+      .brand-mark {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #fce9a5, #d4af37);
+        box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.08);
+      }
+
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .brand-text {
+        font-weight: 700;
+        line-height: 1.2;
+        font-size: 0.98rem;
+      }
+
+      .brand-text span {
+        display: block;
+      }
+
+      .brand-text small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        flex-wrap: wrap;
+        color: var(--ink);
+        font-size: 0.92rem;
+      }
+
+      .nav-links a {
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 100%;
+        height: 2px;
+        background: var(--gold);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.25s ease;
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+        background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+        color: #1f1405;
+        border-radius: 999px;
+        font-weight: 700;
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        position: relative;
+        min-height: 760px;
+        display: flex;
+        align-items: center;
+        background: #110d09;
+        color: white;
+        overflow: hidden;
+      }
+
+      .hero-slider {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transform: scale(1.06);
+        transition: opacity 1.1s ease, transform 1.1s ease;
+      }
+
+      .hero-slide.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(rgba(17, 14, 9, 0.48), rgba(17, 14, 9, 0.64));
+        z-index: 1;
+      }
+
+      .hero .container {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+        gap: 42px;
+        padding: 80px 0 70px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      h1 {
+        margin: 18px 0 18px;
+        font-size: clamp(2.8rem, 5vw, 5rem);
+        line-height: 1.04;
+        letter-spacing: -0.05em;
+      }
+
+      .hero-copy p {
+        margin: 0 0 26px;
+        max-width: 650px;
+        font-size: 1.08rem;
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 0 26px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button.primary {
+        background: linear-gradient(135deg, var(--gold), #efdc7c);
+        color: #1a1408;
+        box-shadow: 0 18px 30px rgba(212, 175, 55, 0.35);
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        color: white;
+      }
+
+      .stats-card {
+        justify-self: end;
+        width: min(100%, 420px);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .mini-banner {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .mini-banner strong {
+        display: block;
+        font-size: 2rem;
+        letter-spacing: -0.06em;
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .mini-grid div {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 18px;
+        padding: 14px 14px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .mini-grid span {
+        display: block;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .mini-grid strong {
+        font-size: 1.3rem;
+        letter-spacing: -0.04em;
+      }
+
+      section {
+        padding: 100px 0;
+      }
+
+      .section-head {
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto 38px;
+      }
+
+      .section-head .eyebrow-dark {
+        display: inline-block;
+        margin-bottom: 14px;
+        font-size: 0.74rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold-deep);
+        font-weight: 700;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(2.1rem, 4vw, 3.2rem);
+        letter-spacing: -0.05em;
+      }
+
+      .section-head p {
+        margin: 18px auto 0;
+        color: var(--muted);
+        max-width: 640px;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 34px;
+        align-items: center;
+      }
+
+      .about-image {
+        height: 500px;
+        border-radius: 30px;
+        background-image: url('img/about.jpg');
+        background-size: cover;
+        background-position: center;
+        box-shadow: var(--shadow);
+      }
+
+      .about-text {
+        padding: 20px 0;
+      }
+
+      .about-text h3 {
+        font-size: clamp(1.8rem, 3vw, 2.8rem);
+        letter-spacing: -0.05em;
+        margin: 0 0 18px;
+      }
+
+      .about-text p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+
+      .feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0 0;
+        display: grid;
+        gap: 14px;
+      }
+
+      .feature-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 600;
+      }
+
+      .feature-list li::before {
+        content: "✦";
+        color: var(--gold-deep);
+        font-size: 1.1rem;
+      }
+
+      .catalog {
+        background: linear-gradient(180deg, #fffdf8 0%, #f5efe4 100%);
+      }
+
+      .catalog-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+
+      .tab-btn {
+        border: 1px solid rgba(112, 90, 38, 0.18);
+        background: rgba(255, 255, 255, 0.75);
+        color: var(--ink);
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 2px 8px rgba(26, 20, 10, 0.03);
+      }
+
+      .tab-btn:hover {
+        border-color: rgba(182, 138, 29, 0.35);
+        transform: translateY(-1px);
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, var(--gold), #efd77a);
+        border-color: transparent;
+        color: #20160a;
+        box-shadow: 0 12px 20px rgba(212, 175, 55, 0.18);
+      }
+
+      .tab-panel {
+        display: none;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .tab-panel.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(220px, 1fr));
+        gap: 22px;
+      }
+
+      .product-card {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(128, 105, 54, 0.1);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 24px rgba(31, 24, 15, 0.06);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 30px rgba(31, 24, 15, 0.08);
+      }
+
+      .product-card .photo {
+        height: 290px;
+        overflow: hidden;
+      }
+
+      .product-card .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .product-card .content {
+        padding: 18px 18px 20px;
+      }
+
+      .product-card h3 {
+        margin: 0 0 8px;
+        font-size: 1.2rem;
+        letter-spacing: -0.03em;
+      }
+
+      .product-card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .stories {
+        background: #fff;
+      }
+
+      .stories-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(210px, 1fr));
+        gap: 20px;
+      }
+
+      .story-card {
+        display: block;
+        overflow: hidden;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(128, 105, 54, 0.1);
+        box-shadow: 0 10px 20px rgba(31, 24, 15, 0.04);
+        transition: transform 0.25s ease;
+      }
+
+      .story-card:hover {
+        transform: translateY(-3px);
+      }
+
+      .story-card .story-image {
+        position: relative;
+        height: 280px;
+        overflow: hidden;
+      }
+
+      .story-card .story-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .story-card .story-body {
+        padding: 16px 16px 18px;
+      }
+
+      .story-card .story-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .story-card h3 {
+        margin: 0 0 6px;
+        font-size: 1.1rem;
+      }
+
+      .story-card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .rates {
+        background: #fff;
+      }
+
+      .rates-wrap {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .rates-card,
+      .update-box {
+        background: linear-gradient(180deg, #fffdf9 0%, #f7f0d9 100%);
+        border: 1px solid rgba(112, 90, 38, 0.1);
+        border-radius: 26px;
+        padding: 26px;
+        box-shadow: 0 18px 28px rgba(59, 44, 18, 0.06);
+      }
+
+      .rates-card h3,
+      .update-box h3 {
+        margin-top: 0;
+        font-size: 1.8rem;
+        letter-spacing: -0.05em;
+      }
+
+      .reference-note {
+        margin-top: 10px;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .market-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .market-header h3 {
+        margin: 8px 0 0;
+        font-size: clamp(1.9rem, 2vw, 2.3rem);
+        letter-spacing: -0.05em;
+      }
+
+      .unit-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px;
+        background: rgba(212, 175, 55, 0.12);
+        border: 1px solid rgba(182, 138, 29, 0.18);
+        border-radius: 999px;
+      }
+
+      .unit-button {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 10px 16px;
+        border-radius: 999px;
+        transition: all 0.2s ease;
+      }
+
+      .unit-button.active {
+        background: linear-gradient(135deg, var(--gold), #efdc7c);
+        color: #1a1408;
+        box-shadow: 0 10px 18px rgba(212, 175, 55, 0.18);
+      }
+
+      .market-card {
+        padding: 22px 20px;
+        border-radius: 24px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(247,240,217,0.8));
+        border: 1px solid rgba(128, 105, 54, 0.12);
+      }
+
+      .market-price-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+        gap: 14px;
+      }
+
+      .price-tile {
+        padding: 16px 14px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.68);
+        border: 1px solid rgba(128, 105, 54, 0.1);
+        min-height: 130px;
+      }
+
+      .price-tile .label {
+        display: block;
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .price-tile strong {
+        display: block;
+        margin-top: 12px;
+        font-size: clamp(1.3rem, 2vw, 1.9rem);
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+      }
+
+      .compare-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.8rem;
+        letter-spacing: 0.05em;
+      }
+
+      .label-note {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .cta-strip {
+        padding-top: 0;
+      }
+
+      .cta-box {
+        background: linear-gradient(135deg, #1b140d, #332713);
+        border-radius: 30px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 26px 30px;
+        box-shadow: var(--shadow);
+      }
+
+      .cta-box h3 {
+        margin: 0 0 8px;
+        font-size: clamp(1.7rem, 2.5vw, 2.5rem);
+        letter-spacing: -0.05em;
+      }
+
+      .cta-box p {
+        margin: 0;
+        color: rgba(255,255,255,0.72);
+      }
+
+      .visit {
+        background: linear-gradient(180deg, #fffdf9 0%, #f8f3ef 100%);
+      }
+
+      .visit-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 24px;
+      }
+
+      .contact-card,
+      .map-card {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(128, 105, 54, 0.1);
+        border-radius: 24px;
+        box-shadow: 0 12px 28px rgba(31, 24, 15, 0.06);
+      }
+
+      .contact-card {
+        padding: 28px;
+      }
+
+      .contact-card h3 {
+        margin-top: 0;
+        margin-bottom: 16px;
+        font-size: 2rem;
+        letter-spacing: -0.05em;
+      }
+
+      .contact-list {
+        display: grid;
+        gap: 18px;
+        margin-top: 20px;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: #f8efcf;
+        color: #7d5c16;
+        font-weight: 700;
+      }
+
+      .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: #f6f1e5;
+        border: 1px solid rgba(128, 105, 54, 0.1);
+        font-weight: 700;
+        color: #563f10;
+      }
+
+      .map-card {
+        overflow: hidden;
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        min-height: 420px;
+        border: 0;
+      }
+
+      footer {
+        background: #1c140d;
+        color: rgba(255,255,255,0.8);
+        padding: 28px 0 40px;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 960px) {
+        .hero .container,
+        .about-grid,
+        .rates-wrap,
+        .visit-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-card {
+          justify-self: start;
+        }
+
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(220px, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .topbar .container,
+        .nav,
+        .cta-box,
+        .footer-inner {
+          display: block;
+          text-align: center;
+        }
+
+        .nav {
+          padding: 18px 0;
+        }
+
+        .nav-links {
+          justify-content: center;
+          margin: 16px 0;
+        }
+
+        .nav-cta {
+          margin-top: 8px;
+        }
+
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          min-height: 640px;
+        }
+
+        .mini-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        section {
+          padding: 72px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="container">
+        <div class="meta">
+          <span>Private Jewellery Consultations</span>
+          <span>Custom Gold &amp; Diamond</span>
+          <span>Trusted Family Service</span>
+        </div>
+        <span>By appointment · Kathmandu</span>
+      </div>
+    </div>
+
+    <header>
+      <div class="container nav">
+        <a class="brand" href="#home" aria-label="Shakyamuni Lockman and Sons home">
+          <div class="brand-mark">
+            <img src="img/logo.png" alt="Shakyamuni Lockman and Sons logo" />
+          </div>
+          <div class="brand-text">
+            <span>Shakyamuni Lockman &amp; Sons</span>
+            <small>Jewellery House</small>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#about">Our House</a>
+          <a href="#collection">Signature Pieces</a>
+          <a href="#rates">Gold Rates</a>
+          <a href="#visit">Visit Us</a>
+        </nav>
+
+        <a class="nav-cta" href="#visit">Request an Appointment</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-slider" aria-label="Featured jewellery gallery">
+          <div class="hero-slide active" style="background-image: url('img/gold-2.jpg');"></div>
+          <div class="hero-slide" style="background-image: url('img/diamond-1.jpg');"></div>
+          <div class="hero-slide" style="background-image: url('img/hero.jpg');"></div>
+        </div>
+
+        <div class="container">
+          <div class="hero-copy">
+            <div class="eyebrow">Heritage jewellery · Personal service</div>
+            <h1>Jewellery chosen for a lifetime.</h1>
+            <p>
+              Shakyamuni Lockman &amp; Sons is a private jewellery house offering
+              considered gold, diamond, and silver pieces with the care of a trusted
+              family jeweller.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#collection">View Signature Pieces</a>
+              <a class="button secondary" href="#visit">Arrange a Private Visit</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container about-grid">
+          <div class="about-image" aria-label="Jewellery showcase image"></div>
+          <div class="about-text">
+            <div class="eyebrow-dark">The Jewellery House</div>
+            <h3>Personal guidance, enduring craftsmanship.</h3>
+            <p>
+              From meaningful bridal selections to bespoke gold and diamond pieces,
+              every consultation begins with listening. Our team helps you choose,
+              design, and preserve jewellery that reflects your family and occasions.
+            </p>
+            <p>
+              We combine traditional Nepali craftsmanship with carefully selected
+              ready-made pieces, offering a discreet, personal service rather than
+              a fast-moving retail experience.
+            </p>
+            <ul class="feature-list">
+              <li>One-to-one design and jewellery consultations</li>
+              <li>Bespoke gold and diamond designs</li>
+              <li>Certified diamond and hallmark guidance</li>
+              <li>Selected silver and heirloom gifting</li>
+              <li>Private previews for existing customers</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog" id="collection">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow-dark">A considered selection</div>
+            <h2>Signature jewellery</h2>
+            <p>
+              Explore a refined selection of pieces for weddings, family occasions,
+              gifting, and personal milestones. Designs may be customised in consultation.
+            </p>
+          </div>
+
+          <div class="catalog-tabs" id="categoryBar" role="tablist" aria-label="Jewellery category tabs"></div>
+
+          <div class="tab-panel active" id="gold-panel">
+            <div class="product-grid" id="productGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rates" id="rates">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow-dark">Daily Market Reference</div>
+            <h2>Gold &amp; silver rates</h2>
+            <p>
+              Reference prices are refreshed automatically from the Federation of Nepal
+              Gold and Silver Dealers' Association. Final jewellery pricing is confirmed
+              during your consultation.
+            </p>
+          </div>
+
+          <div class="rates-wrap">
+            <div class="rates-card">
+              <div class="market-header">
+                <div>
+                  <div class="reference-note">Today's market reference</div>
+                  <h3>Gold &amp; Silver</h3>
+                </div>
+
+                <div class="unit-toggle" aria-label="Choose gold unit">
+                  <button class="unit-button active" type="button" data-unit="tenGram">10 g</button>
+                  <button class="unit-button" type="button" data-unit="tola">Tola</button>
+                </div>
+              </div>
+
+              <div class="market-card">
+                <div class="market-price-row">
+                  <div class="price-tile">
+                    <span class="label">Hallmark Gold</span>
+                    <strong id="goldPrice">NPR 0</strong>
+                  </div>
+                  <div class="price-tile">
+                    <span class="label">Fine Silver</span>
+                    <strong id="silverPrice">NPR 0</strong>
+                  </div>
+                </div>
+
+                <div class="compare-row">
+                  <span id="todayRateText">Today: NPR 0</span>
+                  <span id="yesterdayRateText">Previous: NPR 0</span>
+                </div>
+              </div>
+
+              <div class="label-note" id="rateDate">Updated: --</div>
+              <div class="reference-note" id="rateSource">Source: FENEGOSIDA</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-strip">
+        <div class="container">
+          <div class="cta-box">
+            <div>
+              <h3>Planning a bespoke piece?</h3>
+              <p>Discuss your occasion privately with our jewellery team.</p>
+            </div>
+            <a class="button primary" href="#visit">Request an appointment</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="visit" id="visit">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow-dark">Visit by appointment</div>
+            <h2>Experience jewellery personally</h2>
+            <p>Call or email us to arrange a private consultation at the boutique.</p>
+          </div>
+
+          <div class="visit-grid">
+            <div class="contact-card">
+              <h3>Contact &amp; Address</h3>
+              <p>Shakyamuni Lockman &amp; Sons, Kathmandu Valley, Nepal</p>
+
+              <div class="contact-list">
+                <div class="contact-item">
+                  <div class="icon">A</div>
+                  <div>
+                    <strong>Boutique</strong><br />
+                    New Road Complex, New Road, Kathmandu, Nepal
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="icon">P</div>
+                  <div>
+                    <strong>Telephone</strong><br />
+                    <a href="tel:+97715349682">+977-1-5349682</a>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="icon">E</div>
+                  <div>
+                    <strong>Email</strong><br />
+                    <a href="mailto:shakyamunilmas@gmail.com">shakyamunilmas@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-links" aria-label="Booking links">
+                <a href="tel:+97715349682">Call to book</a>
+                <a href="mailto:shakyamunilmas@gmail.com?subject=Private%20Boutique%20Appointment">Request by email</a>
+              </div>
+            </div>
+
+            <div class="map-card">
+              <iframe
+                title="Map to Shakyamuni Lockman & Sons"
+                src="https://www.google.com/maps?q=Shakyamuni Lockman & Sons, Kathmandu, Nepal&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2026 Shakyamuni Lockman &amp; Sons. All rights reserved.</div>
+        <div>Gold • Diamond • Silver craftsmanship</div>
+      </div>
+    </footer>
+
+    <script>
+      const heroSlides = document.querySelectorAll('.hero-slide');
+
+      const collectionData = [
+        {
+          id: 'gold',
+          name: 'Gold',
+          items: [
+            { title: 'Classic Bridal Set', image: 'img/gold-2.jpg', description: 'Traditional detailing with luminous craftsmanship for festive occasions.' },
+            { title: 'Temple Gold', image: 'img/gold-3.jpg', description: 'Elegant handcrafted patterns inspired by timeless Nepali artistry.' },
+            { title: 'Everyday Gold', image: 'img/diamond-1.jpg', description: 'Lightweight, tasteful designs for graceful daily wear.' },
+            { title: 'Royal Gold Bangle', image: 'img/gold-2.jpg', description: 'Statement silhouettes designed for special moments and heirloom styling.' },
+            { title: 'Golden Drop Earrings', image: 'img/gold-3.jpg', description: 'Soft, elegant movement with a refined finish for celebrations.' },
+            { title: 'Heritage Gold Charm', image: 'img/diamond-1.jpg', description: 'A classic charm with subtle detailing for daily elegance.' }
+          ]
+        },
+        {
+          id: 'diamond',
+          name: 'Diamond',
+          items: [
+            { title: 'Diamond Necklace', image: 'img/diamond-1.jpg', description: 'Brilliant sparkle set in premium, balanced designs.' },
+            { title: 'Bridal Diamond Set', image: 'img/diamond-2.jpg', description: 'Statement pieces crafted for unforgettable celebrations.' },
+            { title: 'Diamond Ring', image: 'img/diamond-3.jpg', description: 'Contemporary styling with sparkling stone work for subtle elegance.' },
+            { title: 'Halo Diamond Set', image: 'img/diamond-1.jpg', description: 'Radiant sparkle in a refined silhouette for special occasions.' },
+            { title: 'Diamond Studs', image: 'img/diamond-2.jpg', description: 'Minimal, classic pieces that add delicate brilliance.' },
+            { title: 'Diamond Drops', image: 'img/diamond-3.jpg', description: 'Graceful designs made to shimmer in every light.' }
+          ]
+        },
+        {
+          id: 'silver',
+          name: 'Silver',
+          items: [
+            { title: 'Silver Everyday Set', image: 'img/silver-1.jpg', description: 'Polished styling with a subtle, classic finish.' },
+            { title: 'Festive Silver', image: 'img/diamond-2.jpg', description: 'Elegant silver designs that complement special occasions.' },
+            { title: 'Silver Gift Collection', image: 'img/silver-3.jpg', description: 'Thoughtful keepsakes designed for lasting charm.' },
+            { title: 'Delicate Silver Charm', image: 'img/silver-1.jpg', description: 'Minimal elegance for everyday versatility.' },
+            { title: 'Temple Silver', image: 'img/diamond-2.jpg', description: 'Traditional-inspired detailing with a modern finish.' },
+            { title: 'Silver Bracelet', image: 'img/silver-3.jpg', description: 'Clean lines and polished form for graceful daily wear.' }
+          ]
+        },
+        {
+          id: 'accessories',
+          name: 'Accessories',
+          items: [
+            { title: 'Signature Brooch', image: 'img/gold-2.jpg', description: 'A refined accent for statement styling and heirloom gifting.' },
+            { title: 'Luxury Cuff', image: 'img/diamond-1.jpg', description: 'Elegant metalwork designed for standout details.' },
+            { title: 'Silk Carry Tray', image: 'img/silver-1.jpg', description: 'A boutique finishing touch for a polished presentation.' },
+            { title: 'Gold Accent Piece', image: 'img/gold-3.jpg', description: 'Subtle shine that elevates classic outfits beautifully.' },
+            { title: 'Signature Hair Piece', image: 'img/diamond-2.jpg', description: 'Modern styling detail designed for graceful occasions.' },
+            { title: 'Statement Ring', image: 'img/diamond-3.jpg', description: 'A sculptural accent for precious gifting and special styling.' }
+          ]
+        },
+        {
+          id: 'bracelets',
+          name: 'Bracelets',
+          items: [
+            { title: 'Gold Charm Bracelet', image: 'img/gold-2.jpg', description: 'Layered detailing with graceful movement and elegant shine.' },
+            { title: 'Diamond Tennis Bracelet', image: 'img/diamond-1.jpg', description: 'Sparkling comfort designed for refined everyday sophistication.' },
+            { title: 'Silver Cuff', image: 'img/silver-3.jpg', description: 'Structured design with a soft, polished feel.' },
+            { title: 'Temple Bracelet', image: 'img/gold-3.jpg', description: 'Traditional artistry shaped into a modern emblem.' },
+            { title: 'Minimal Bangle', image: 'img/diamond-2.jpg', description: 'Simple elegance for daily styling and gift occasions.' },
+            { title: 'Pearl Accent Bracelet', image: 'img/silver-1.jpg', description: 'Elegant fusion of classic shine and boutique detail.' }
+          ]
+        },
+        {
+          id: 'earrings',
+          name: 'Earrings',
+          items: [
+            { title: 'Jhumka Design', image: 'img/gold-3.jpg', description: 'Traditional silhouettes with a refined glittering finish.' },
+            { title: 'Diamond Hoops', image: 'img/diamond-1.jpg', description: 'Clean, polished sparkle for modern statement wear.' },
+            { title: 'Pearl Drop Set', image: 'img/diamond-3.jpg', description: 'A vintage-inspired sparkle with an elegant finish.' },
+            { title: 'Gold Stud Pair', image: 'img/gold-2.jpg', description: 'Minimal gold styling for everyday elegance.' },
+            { title: 'Temple Earring', image: 'img/diamond-2.jpg', description: 'Classic design language with luxurious finishing details.' },
+            { title: 'Silver Chand Bali', image: 'img/silver-1.jpg', description: 'Curved elegance designed for graceful silhouettes.' }
+          ]
+        },
+        {
+          id: 'pendants',
+          name: 'Pendants',
+          items: [
+            { title: 'Classic Pendant', image: 'img/gold-2.jpg', description: 'Minimal pendant styling with graceful balance and shine.' },
+            { title: 'Diamond Pendant', image: 'img/diamond-3.jpg', description: 'A refined sparkle for meaningful gifting and daily elegance.' },
+            { title: 'Floral Gold Locket', image: 'img/gold-3.jpg', description: 'Designed for sentimental charm and boutique finishing.' },
+            { title: 'Temple Pendant', image: 'img/diamond-1.jpg', description: 'Traditional craftsmanship highlighted in modern form.' },
+            { title: 'Silver Pendant', image: 'img/silver-1.jpg', description: 'Lightweight and versatile for everyday wear and gifting.' },
+            { title: 'Statement Pendant', image: 'img/diamond-2.jpg', description: 'A premium focal piece designed for special occasions.' }
+          ]
+        },
+        {
+          id: 'bridal',
+          name: 'Bridal',
+          items: [
+            { title: 'Bridal Gold Set', image: 'img/gold-2.jpg', description: 'A regal bridal statement with rich detailing and heirloom allure.' },
+            { title: 'Royal Diamond Necklace', image: 'img/diamond-1.jpg', description: 'A luxurious bridal finish designed to shine on the big day.' },
+            { title: 'Temple Bridal Set', image: 'img/gold-3.jpg', description: 'Traditional craftsmanship meeting contemporary bridal styling.' },
+            { title: 'Bridal Earrings', image: 'img/diamond-2.jpg', description: 'Elegant pieces for a graceful and luminous bridal look.' },
+            { title: 'Bridal Cuff Set', image: 'img/silver-3.jpg', description: 'Statement polish for a complete bridal ensemble.' },
+            { title: 'Signature Bridal Combo', image: 'img/diamond-3.jpg', description: 'A balanced combination of sparkle and timeless design.' }
+          ]
+        }
+      ];
+
+      const defaultStories = [
+        { title: 'Bridal Glow', platform: 'Instagram', date: 'Today', image: 'img/diamond-1.jpg', link: 'https://instagram.com' },
+        { title: 'Gold Story', platform: 'Instagram', date: 'Today', image: 'img/gold-2.jpg', link: 'https://instagram.com' },
+        { title: 'Our Boutique', platform: 'Facebook', date: 'This Week', image: 'img/hero.jpg', link: 'https://www.facebook.com/shakyamunilokmannsons/' },
+        { title: 'Diamond Detail', platform: 'Instagram', date: 'This Week', image: 'img/diamond-3.jpg', link: 'https://instagram.com' },
+        { title: 'New Arrivals', platform: 'Facebook', date: 'This Month', image: 'img/silver-1.jpg', link: 'https://www.facebook.com/shakyamunilokmannsons/' },
+        { title: 'Custom Design', platform: 'Instagram', date: 'This Month', image: 'img/gold-3.jpg', link: 'https://instagram.com' }
+      ];
+
+      const categoryBar = document.getElementById('categoryBar');
+      const productGrid = document.getElementById('productGrid');
+
+      function renderCategoryTabs() {
+        categoryBar.innerHTML = collectionData.map((category) => `
+          <button class="tab-btn ${category.id === 'gold' ? 'active' : ''}" type="button" data-category="${category.id}" role="tab" aria-selected="${category.id === 'gold'}">
+            ${category.name}
+          </button>
+        `).join('');
+
+        categoryBar.querySelectorAll('.tab-btn').forEach((button) => {
+          button.addEventListener('click', () => {
+            const selected = button.dataset.category;
+            categoryBar.querySelectorAll('.tab-btn').forEach((btn) => {
+              const isActive = btn === button;
+              btn.classList.toggle('active', isActive);
+              btn.setAttribute('aria-selected', String(isActive));
+            });
+            renderProducts(selected);
+          });
+        });
+      }
+
+      function renderProducts(categoryId = 'gold') {
+        const category = collectionData.find((item) => item.id === categoryId) || collectionData[0];
+        productGrid.innerHTML = category.items.map((item) => `
+          <article class="product-card">
+            <div class="photo">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            </div>
+            <div class="content">
+              <h3>${item.title}</h3>
+              <p>${item.description}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      renderCategoryTabs();
+      renderProducts();
+
+      const defaultRateData = {
+        source: 'FENEGOSIDA / Nepal bullion market',
+        updatedAt: '2026-12-27T04:36:19.176+00:00',
+        yesterdayAt: '2026-12-25T04:49:35.708+00:00',
+        fineGold: { tenGram: 212965, tola: 248400 },
+        silver: { tenGram: 2692, tola: 3140 },
+        yesterday: {
+          fineGold: { tenGram: 212965, tola: 248400 },
+          silver: { tenGram: 2692, tola: 3140 }
+        }
+      };
+
+      let currentRateData = defaultRateData;
+
+      function formatRate(value) {
+        return `NPR ${Number(value).toLocaleString('en-US')}`;
+      }
+
+      function setMarketDisplay(unitKey = 'tenGram') {
+        const unit = unitKey === 'tola' ? 'tola' : 'tenGram';
+        const goldToday = currentRateData.fineGold[unit];
+        const silverToday = currentRateData.silver[unit];
+        const goldYesterday = currentRateData.yesterday.fineGold[unit];
+        const silverYesterday = currentRateData.yesterday.silver[unit];
+
+        document.getElementById('goldPrice').textContent = formatRate(goldToday);
+        document.getElementById('silverPrice').textContent = formatRate(silverToday);
+        document.getElementById('todayRateText').textContent = `Today: ${formatRate(goldToday)} / ${formatRate(silverToday)}`;
+        document.getElementById('yesterdayRateText').textContent = `Yesterday: ${formatRate(goldYesterday)} / ${formatRate(silverYesterday)}`;
+      }
+
+      function setRateData(rateData) {
+        currentRateData = rateData;
+
+        const rawUpdatedAt = new Date(rateData.updatedAt || Date.now());
+        const formattedDate = rawUpdatedAt.toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        const formattedTime = rawUpdatedAt.toLocaleTimeString('en-GB', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        document.getElementById('rateDate').textContent = `Updated: ${formattedDate}, ${formattedTime}`;
+        document.getElementById('rateSource').textContent = `Source: ${rateData.source || 'FENEGOSIDA'}`;
+        setMarketDisplay();
+      }
+
+      document.querySelectorAll('.unit-button').forEach((button) => {
+        button.addEventListener('click', () => {
+          document.querySelectorAll('.unit-button').forEach((btn) => {
+            btn.classList.toggle('active', btn === button);
+          });
+          setMarketDisplay(button.dataset.unit);
+        });
+      });
+
+      fetch('rates.json', { cache: 'no-store' })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error('Failed to fetch JSON');
+          }
+          return response.json();
+        })
+        .then((rateData) => setRateData(rateData))
+        .catch(() => setRateData(defaultRateData));
+    </script>
+  </body>
+</html>

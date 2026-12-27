@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Bridal Glow",
+    "platform": "Instagram",
+    "date": "Today",
+    "image": "img/diamond-1.jpg",
+    "link": "https://instagram.com"
+  },
+  {
+    "title": "Gold Story",
+    "platform": "Instagram",
+    "date": "Today",
+    "image": "img/gold-2.jpg",
+    "link": "https://instagram.com"
+  },
+  {
+    "title": "Our Boutique",
+    "platform": "Facebook",
+    "date": "This Week",
+    "image": "img/hero.jpg",
+    "link": "https://www.facebook.com/shakyamunilokmannsons/"
+  },
+  {
+    "title": "Diamond Detail",
+    "platform": "Instagram",
+    "date": "This Week",
+    "image": "img/diamond-3.jpg",
+    "link": "https://instagram.com"
+  },
+  {
+    "title": "New Arrivals",
+    "platform": "Facebook",
+    "date": "This Month",
+    "image": "img/silver-1.jpg",
+    "link": "https://www.facebook.com/shakyamunilokmannsons/"
+  },
+  {
+    "title": "Custom Design",
+    "platform": "Instagram",
+    "date": "This Month",
+    "image": "img/gold-3.jpg",
+    "link": "https://instagram.com"
+  }
+]
