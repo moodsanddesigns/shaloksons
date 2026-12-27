@@ -1315,6 +1315,45 @@
         .catch(() => setRateData(defaultRateData));
 
       const categoryBar = document.getElementById('categoryBar');
+      const productGrid = document.getElementById('productGrid');
+
+      function renderCategoryTabs() {
+        categoryBar.innerHTML = collectionData.map((category) => `
+          <button class="tab-btn ${category.id === 'gold' ? 'active' : ''}" type="button" data-category="${category.id}" role="tab" aria-selected="${category.id === 'gold'}">
+            ${category.name}
+          </button>
+        `).join('');
+
+        categoryBar.querySelectorAll('.tab-btn').forEach((button) => {
+          button.addEventListener('click', () => {
+            const selected = button.dataset.category;
+            categoryBar.querySelectorAll('.tab-btn').forEach((tab) => {
+              const isActive = tab === button;
+              tab.classList.toggle('active', isActive);
+              tab.setAttribute('aria-selected', String(isActive));
+            });
+            renderProducts(selected);
+          });
+        });
+      }
+
+      function renderProducts(categoryId = 'gold') {
+        const category = collectionData.find((item) => item.id === categoryId) || collectionData[0];
+        productGrid.innerHTML = category.items.map((item) => `
+          <article class="product-card">
+            <div class="photo">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            </div>
+            <div class="content">
+              <h3>${item.title}</h3>
+              <p>${item.description}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      renderCategoryTabs();
+      renderProducts();
     </script>
   </body>
 </html>
