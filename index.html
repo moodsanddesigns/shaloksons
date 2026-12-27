@@ -1136,6 +1136,16 @@
     <script>
       const heroSlides = document.querySelectorAll('.hero-slide');
 
+      if (heroSlides.length > 1) {
+        let activeSlideIndex = 0;
+        window.setInterval(() => {
+          activeSlideIndex = (activeSlideIndex + 1) % heroSlides.length;
+          heroSlides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === activeSlideIndex);
+          });
+        }, 4200);
+      }
+
       const collectionData = [
         {
           id: 'gold',
@@ -1235,56 +1245,6 @@
         }
       ];
 
-      const defaultStories = [
-        { title: 'Bridal Glow', platform: 'Instagram', date: 'Today', image: 'img/diamond-1.jpg', link: 'https://instagram.com' },
-        { title: 'Gold Story', platform: 'Instagram', date: 'Today', image: 'img/gold-2.jpg', link: 'https://instagram.com' },
-        { title: 'Our Boutique', platform: 'Facebook', date: 'This Week', image: 'img/hero.jpg', link: 'https://www.facebook.com/shakyamunilokmannsons/' },
-        { title: 'Diamond Detail', platform: 'Instagram', date: 'This Week', image: 'img/diamond-3.jpg', link: 'https://instagram.com' },
-        { title: 'New Arrivals', platform: 'Facebook', date: 'This Month', image: 'img/silver-1.jpg', link: 'https://www.facebook.com/shakyamunilokmannsons/' },
-        { title: 'Custom Design', platform: 'Instagram', date: 'This Month', image: 'img/gold-3.jpg', link: 'https://instagram.com' }
-      ];
-
-      const categoryBar = document.getElementById('categoryBar');
-      const productGrid = document.getElementById('productGrid');
-
-      function renderCategoryTabs() {
-        categoryBar.innerHTML = collectionData.map((category) => `
-          <button class="tab-btn ${category.id === 'gold' ? 'active' : ''}" type="button" data-category="${category.id}" role="tab" aria-selected="${category.id === 'gold'}">
-            ${category.name}
-          </button>
-        `).join('');
-
-        categoryBar.querySelectorAll('.tab-btn').forEach((button) => {
-          button.addEventListener('click', () => {
-            const selected = button.dataset.category;
-            categoryBar.querySelectorAll('.tab-btn').forEach((btn) => {
-              const isActive = btn === button;
-              btn.classList.toggle('active', isActive);
-              btn.setAttribute('aria-selected', String(isActive));
-            });
-            renderProducts(selected);
-          });
-        });
-      }
-
-      function renderProducts(categoryId = 'gold') {
-        const category = collectionData.find((item) => item.id === categoryId) || collectionData[0];
-        productGrid.innerHTML = category.items.map((item) => `
-          <article class="product-card">
-            <div class="photo">
-              <img src="${item.image}" alt="${item.title}" loading="lazy" />
-            </div>
-            <div class="content">
-              <h3>${item.title}</h3>
-              <p>${item.description}</p>
-            </div>
-          </article>
-        `).join('');
-      }
-
-      renderCategoryTabs();
-      renderProducts();
-
       const defaultRateData = {
         source: 'FENEGOSIDA / Nepal bullion market',
         updatedAt: '2026-12-27T04:36:19.176+00:00',
@@ -1353,6 +1313,8 @@
         })
         .then((rateData) => setRateData(rateData))
         .catch(() => setRateData(defaultRateData));
+
+      const categoryBar = document.getElementById('categoryBar');
     </script>
   </body>
 </html>
